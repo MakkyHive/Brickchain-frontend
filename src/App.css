@@ -1,3 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #f5f5f7;
+}
 .counter {
   font-size: 16px;
   padding: 5px 10px;
@@ -848,5 +854,484 @@ a.property-card:focus-visible {
 @media (max-width: 560px) {
   .property-filters {
     grid-template-columns: 1fr;
+  }
+}
+.error-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid #7f1d1d;
+  border-radius: 14px;
+  background: #2b1515;
+  color: #fecaca;
+}
+
+.error-panel p {
+  margin: 0;
+}
+
+.error-panel button {
+  padding: 10px 16px;
+  border: 1px solid #f87171;
+  border-radius: 8px;
+  background: transparent;
+  color: #fecaca;
+  cursor: pointer;
+}
+
+.error-panel button:hover {
+  background: #451a1a;
+}
+
+/* BrickChain homepage polish */
+.page {
+  width: min(100% - 32px, 1200px);
+  margin-inline: auto;
+  padding: 28px 0 80px;
+}
+
+.site-nav {
+  padding-bottom: 24px;
+  border-color: #292d32;
+}
+
+.brand {
+  letter-spacing: -0.04em;
+}
+
+.brand-mark {
+  box-shadow: 0 0 24px #a3e63520;
+  transition: transform 200ms ease;
+}
+
+.brand:hover .brand-mark {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.hero-content {
+  padding: 76px 0 52px;
+}
+
+.hero-content .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #bef264;
+}
+
+.hero-content .eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a3e635;
+  box-shadow: 0 0 12px #a3e63580;
+}
+
+.hero-content h1 {
+  max-width: 850px;
+  font-weight: 750;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.hero-content .subtitle {
+  color: #a1a1aa;
+  line-height: 1.8;
+}
+
+.listings-section {
+  margin-top: 12px;
+}
+
+.listings-heading {
+  margin-bottom: 28px;
+}
+
+.listings-heading h2 {
+  letter-spacing: -0.045em;
+}
+
+.listing-count {
+  background: #ffffff06;
+}
+
+.property-filters {
+  margin-bottom: 28px;
+}
+
+.property-search,
+.status-filter {
+  min-height: 48px;
+  border-color: #303036;
+  background: #151518;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.property-search::placeholder {
+  color: #71717a;
+}
+
+.property-search:focus,
+.status-filter:focus {
+  border-color: #a3e635;
+  outline: none;
+  box-shadow: 0 0 0 3px #a3e63518;
+}
+
+a.property-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  box-shadow: 0 12px 32px #00000012;
+}
+
+a.property-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a3e63560,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+a.property-card:hover::before {
+  opacity: 1;
+}
+
+a.property-card:hover {
+  transform: translateY(-5px);
+  border-color: #a3e63570;
+  box-shadow: 0 18px 45px #00000025;
+}
+
+.property-card h2 {
+  line-height: 1.25;
+}
+
+.status {
+  text-transform: capitalize;
+}
+
+.property-value {
+  border-color: #29292f;
+}
+
+.property-stats {
+  row-gap: 20px;
+}
+
+.property-stats span,
+.property-value span {
+  line-height: 1.5;
+}
+
+.empty-results {
+  grid-column: 1 / -1;
+  padding: 32px 20px;
+  border: 1px dashed #3f3f46;
+  border-radius: 16px;
+  color: #a1a1aa;
+  text-align: center;
+}
+
+.error-panel {
+  flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark,
+  a.property-card,
+  a.property-card::before {
+    transition: none;
+  }
+
+  a.property-card:hover {
+    transform: none;
+  }
+}
+.property-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.property-image-placeholder {
+  width: 100%;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1c1c2b;
+  color: #999;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+/* Main hero heading */
+.hero-content h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -3px;
+  color: #ffffff;
+}
+
+/* Hero highlighted text */
+.hero-content h1 span {
+  color: #a78bfa;
+}
+
+/* Hero description */
+.subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #a1a1aa;
+  max-width: 600px;
+}
+
+/* Small section labels */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a78bfa;
+}
+
+/* Section heading */
+.listings-heading h2 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #ffffff;
+}
+
+/* Property titles */
+
+/* PROPERTY GRID */
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+/* PROPERTY CARD */
+.property-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background: linear-gradient(145deg, #171722, #101018);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.property-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
+}
+
+/* PROPERTY IMAGE */
+.property-image,
+.property-image-placeholder {
+  width: 100%;
+  height: 220px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.property-image {
+  display: block;
+  object-fit: cover;
+}
+
+.property-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #222234;
+  color: #9292a3;
+  font-size: 13px;
+}
+
+/* TOP LABELS */
+.property-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.property-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #a78bfa;
+  background: rgba(167, 139, 250, 0.1);
+  padding: 7px 11px;
+  border-radius: 30px;
+}
+
+.status {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: capitalize;
+  padding: 7px 11px;
+  border-radius: 30px;
+}
+
+.status.active {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+}
+
+.status.inactive {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+}
+
+/* PROPERTY TITLE */
+.property-card h2 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.7px;
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+/* LOCATION */
+.property-card .location {
+  font-size: 13px;
+  color: #a78bfa;
+  margin: 0 0 14px;
+  font-weight: 500;
+}
+
+/* DESCRIPTION */
+.property-card .description {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #a1a1aa;
+  margin: 0 0 22px;
+  min-height: 44px;
+}
+
+/* PROPERTY VALUE */
+.property-value {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  margin-bottom: 18px;
+  border-radius: 13px;
+  background: rgba(167, 139, 250, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.13);
+}
+
+.property-value span,
+.property-stats span {
+  font-size: 11px;
+  color: #9292a3;
+  font-weight: 500;
+}
+
+.property-value strong {
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.8px;
+}
+
+/* PROPERTY STATISTICS */
+.property-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.property-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.property-stats strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .property-card {
+    padding: 13px;
+  }
+
+  .property-image,
+  .property-image-placeholder {
+    height: 190px;
+  }
+
+  .property-card h2 {
+    font-size: 19px;
+  }
+
+  .property-value strong {
+    font-size: 21px;
+  }
+
+  .property-stats {
+    gap: 7px;
+  }
+
+  .property-stats strong {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding-top: 20px;
+    padding-bottom: 48px;
+  }
+
+  .hero-content {
+    padding-top: 52px;
+    padding-bottom: 36px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(36px, 10vw, 54px);
+  }
+
+  .listings-heading {
+    gap: 12px;
   }
 }

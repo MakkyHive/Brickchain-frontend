@@ -4,6 +4,8 @@ import { Routes, Route, Link } from "react-router-dom";
 import "./App.css";
 import PropertyDetails from "./pages/PropertyDetails";
 
+import AddProperty from "./pages/AddProperty";
+
 const API_URL = `${import.meta.env.VITE_API_URL}/properties`;
 
 function PropertyList() {
@@ -12,6 +14,7 @@ function PropertyList() {
   const [error, setError] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [sortOrder, setSortOrder] = useState("newest");
 
   useEffect(() => {
     async function fetchProperties() {
@@ -50,6 +53,27 @@ const filteredProperties = properties.filter((property) => {
 
   return matchesSearch && matchesStatus;
 });
+const sortedProperties = [...filteredProperties].sort(
+  (a, b) => {
+    switch (sortOrder) {
+      case "price-low":
+        return Number(a.unit_price) - Number(b.unit_price);
+
+      case "price-high":
+        return Number(b.unit_price) - Number(a.unit_price);
+
+      case "value-high":
+        return Number(b.property_value) - Number(a.property_value);
+
+      case "available":
+        return Number(b.available_units) - Number(a.available_units);
+
+      case "newest":
+      default:
+        return new Date(b.created_at) - new Date(a.created_at);
+    }
+  }
+);
 
 
   return (
@@ -84,8 +108,17 @@ const filteredProperties = properties.filter((property) => {
 
       {loading && <p>Loading properties...</p>}
 
-      {error && <p className="error">{error}</p>}
-
+{error && (
+  <div className="error-panel" role="alert">
+    <p>{error}</p>
+    <button
+      type="button"
+      onClick={() => window.location.reload()}
+    >
+      Retry
+    </button>
+  </div>
+)}
       {!loading && !error && properties.length === 0 && (
         <p>No properties found.</p>
       )}
@@ -136,6 +169,17 @@ const filteredProperties = properties.filter((property) => {
                 className="property-card"
                 key={property.id}
               >
+                {property.image_url ? (
+  <img
+    src={property.image_url}
+    alt={property.title}
+    className="property-image"
+  />
+) : (
+  <div className="property-image-placeholder">
+    No image available
+  </div>
+)}
                 <div className="property-top">
                   <span className="property-label">
                     Real estate
@@ -220,6 +264,7 @@ function App() {
         path="/properties/:id"
         element={<PropertyDetails />}
       />
+      <Route path="/add-property" element={<AddProperty />} />
     </Routes>
   );
 }

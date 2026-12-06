@@ -106,11 +106,20 @@ function PropertyDetails() {
 
           <p className="details-description">{property.description}</p>
         </div>
+<div className="details-hero-image">
+  {property.image_url ? (
+    <img
+      src={property.image_url}
+      alt={property.title}
+    />
+  ) : (
+    <div className="details-image-placeholder">
+      <span>BC</span>
+      <p>Property image unavailable</p>
+    </div>
+  )}
+</div>
 
-        <div className="details-hero-mark" aria-hidden="true">
-          <span>BC</span>
-          <div />
-        </div>
       </section>
 
       <section className="valuation-card">
