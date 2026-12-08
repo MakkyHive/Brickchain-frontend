@@ -3,8 +3,14 @@ import { useEffect, useState } from "react";
 import { Routes, Route, Link } from "react-router-dom";
 import "./App.css";
 import PropertyDetails from "./pages/PropertyDetails";
-
 import AddProperty from "./pages/AddProperty";
+import Hero from "./Components/Hero";
+import PlatformOverview from "./Components/PlatformOverview";
+import FeaturedProperties from "./Components/FeaturedProperties";
+import WhyBrickChain from "./Components/WhyBrickChain";
+import HowItWorks from "./Components/HowItWorks";
+import CallToAction from "./Components/CallToAction";
+
 
 const API_URL = `${import.meta.env.VITE_API_URL}/properties`;
 
@@ -37,24 +43,24 @@ function PropertyList() {
     fetchProperties();
   }, []);
 
-  // Filter properties by title or location.
-  
-const filteredProperties = properties.filter((property) => {
-  const query = searchTerm.trim().toLowerCase();
+  // Filter properties by title, location, and status.
+  const filteredProperties = properties.filter((property) => {
+    const query = searchTerm.trim().toLowerCase();
 
-  const title = String(property.title ?? "").toLowerCase();
-  const location = String(property.location ?? "").toLowerCase();
+    const title = String(property.title ?? "").toLowerCase();
+    const location = String(property.location ?? "").toLowerCase();
 
-  const matchesSearch =
-    title.includes(query) || location.includes(query);
+    const matchesSearch =
+      title.includes(query) || location.includes(query);
 
-  const matchesStatus =
-    statusFilter === "all" || property.status === statusFilter;
+    const matchesStatus =
+      statusFilter === "all" || property.status === statusFilter;
 
-  return matchesSearch && matchesStatus;
-});
-const sortedProperties = [...filteredProperties].sort(
-  (a, b) => {
+    return matchesSearch && matchesStatus;
+  });
+
+  // Sort the filtered properties.
+  const sortedProperties = [...filteredProperties].sort((a, b) => {
     switch (sortOrder) {
       case "price-low":
         return Number(a.unit_price) - Number(b.unit_price);
@@ -72,9 +78,7 @@ const sortedProperties = [...filteredProperties].sort(
       default:
         return new Date(b.created_at) - new Date(a.created_at);
     }
-  }
-);
-
+  });
 
   return (
     <main className="page">
@@ -90,35 +94,29 @@ const sortedProperties = [...filteredProperties].sort(
           </span>
         </nav>
 
-        <div className="hero-content">
-          <p className="eyebrow">REAL ESTATE, REIMAGINED</p>
-
-          <h1>
-            Discover properties.
-            <br />
-            <span>Explore what's possible.</span>
-          </h1>
-
-          <p className="subtitle">
-            Explore property opportunities and discover the
-            details behind every listing, all in one place.
-          </p>
-        </div>
+        <Hero />
       </header>
+      <PlatformOverview />
+      <FeaturedProperties properties={properties} />
+      <WhyBrickChain />
+      <HowItWorks />
+      <CallToAction />
+
 
       {loading && <p>Loading properties...</p>}
 
-{error && (
-  <div className="error-panel" role="alert">
-    <p>{error}</p>
-    <button
-      type="button"
-      onClick={() => window.location.reload()}
-    >
-      Retry
-    </button>
-  </div>
-)}
+      {error && (
+        <div className="error-panel" role="alert">
+          <p>{error}</p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
       {!loading && !error && properties.length === 0 && (
         <p>No properties found.</p>
       )}
@@ -132,8 +130,8 @@ const sortedProperties = [...filteredProperties].sort(
             </div>
 
             <span className="listing-count">
-              {filteredProperties.length}{" "}
-              {filteredProperties.length === 1
+              {sortedProperties.length}{" "}
+              {sortedProperties.length === 1
                 ? "property"
                 : "properties"}
             </span>
@@ -150,44 +148,61 @@ const sortedProperties = [...filteredProperties].sort(
                 setSearchTerm(event.target.value)
               }
             />
+
             <select
-  className="status-filter"
-  value={statusFilter}
-  onChange={(event) => setStatusFilter(event.target.value)}
-  aria-label="Filter properties by status"
->
-  <option value="all">All statuses</option>
-  <option value="active">Active</option>
-  <option value="inactive">Inactive</option>
-</select>
+              className="status-filter"
+              value={statusFilter}
+              onChange={(event) =>
+                setStatusFilter(event.target.value)
+              }
+              aria-label="Filter properties by status"
+            >
+              <option value="all">All statuses</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+
+            <select
+              className="sort-filter"
+              value={sortOrder}
+              onChange={(event) =>
+                setSortOrder(event.target.value)
+              }
+              aria-label="Sort properties"
+            >
+              <option value="newest">Newest first</option>
+              <option value="price-low">Price: Low to high</option>
+              <option value="price-high">Price: High to low</option>
+              <option value="value-high">Highest property value</option>
+              <option value="available">Most available units</option>
+            </select>
           </div>
 
           <div className="property-grid">
-            {filteredProperties.map((property) => (
+            {sortedProperties.map((property) => (
               <Link
                 to={`/properties/${property.id}`}
                 className="property-card"
                 key={property.id}
               >
                 {property.image_url ? (
-  <img
-    src={property.image_url}
-    alt={property.title}
-    className="property-image"
-  />
-) : (
-  <div className="property-image-placeholder">
-    No image available
-  </div>
-)}
+                  <img
+                    src={property.image_url}
+                    alt={property.title}
+                    className="property-image"
+                  />
+                ) : (
+                  <div className="property-image-placeholder">
+                    No image available
+                  </div>
+                )}
+
                 <div className="property-top">
                   <span className="property-label">
                     Real estate
                   </span>
 
-                  <span
-                    className={`status ${property.status}`}
-                  >
+                  <span className={`status ${property.status}`}>
                     {property.status}
                   </span>
                 </div>
@@ -206,9 +221,7 @@ const sortedProperties = [...filteredProperties].sort(
                   <span>Property value</span>
 
                   <strong>
-                    {Number(
-                      property.property_value
-                    ).toLocaleString()}
+                    {Number(property.property_value).toLocaleString()}
                   </strong>
                 </div>
 
@@ -216,34 +229,28 @@ const sortedProperties = [...filteredProperties].sort(
                   <div>
                     <span>Total units</span>
                     <strong>
-                      {Number(
-                        property.total_units
-                      ).toLocaleString()}
+                      {Number(property.total_units).toLocaleString()}
                     </strong>
                   </div>
 
                   <div>
                     <span>Available units</span>
                     <strong>
-                      {Number(
-                        property.available_units
-                      ).toLocaleString()}
+                      {Number(property.available_units).toLocaleString()}
                     </strong>
                   </div>
 
                   <div>
                     <span>Price per unit</span>
                     <strong>
-                      {Number(
-                        property.unit_price
-                      ).toLocaleString()}
+                      {Number(property.unit_price).toLocaleString()}
                     </strong>
                   </div>
                 </div>
               </Link>
             ))}
 
-            {filteredProperties.length === 0 && (
+            {sortedProperties.length === 0 && (
               <p className="empty-results">
                 No properties match your search.
                 Try another name or location.
@@ -268,4 +275,5 @@ function App() {
     </Routes>
   );
 }
+
 export default App;
